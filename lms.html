@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVC TECH LMS | Technology Education Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Global Variables */
+        :root {
+            --maroon: #5a0000;
+            --light-maroon: #8b0000;
+            --gold: #ffcc00;
+            --white: #ffffff;
+            --off-white: #f9f9f9;
+            --dark: #222222;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--off-white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header with School Branding */
+        .header {
+            background: linear-gradient(135deg, var(--maroon), var(--light-maroon));
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text span {
+            color: var(--gold);
+        }
+
+        .user-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-btn {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .user-btn:hover {
+            background: var(--gold);
+            color: var(--maroon);
+            transform: translateY(-2px);
+        }
+
+        /* Stream Navigation */
+        .stream-nav {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+        }
+
+        .stream-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .stream-container::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .stream-tab {
+            padding: 15px 25px;
+            font-weight: 600;
+            color: var(--maroon);
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .stream-tab.active {
+            border-color: var(--gold);
+            color: var(--light-maroon);
+        }
+
+        .stream-tab:hover:not(.active) {
+            background: rgba(90,0,0,0.05);
+        }
+
+        .stream-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .stream-tab:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        /* Subject Sidebar */
+        .subject-sidebar {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 140px;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            color: var(--maroon);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subject-list {
+            list-style: none;
+        }
+
+        .subject-item {
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-link {
+            display: block;
+            padding: 12px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .subject-link:hover {
+            color: var(--maroon);
+            transform: translateX(5px);
+        }
+
+        .subject-link.active {
+            background: rgba(90,0,0,0.1);
+            color: var(--maroon);
+            font-weight: 600;
+        }
+
+        .subject-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--gold);
+            transform: translateX(-100%);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .subject-link:hover::before,
+        .subject-link.active::before {
+            transform: translateX(0);
+            width: 100%;
+            opacity: 0.2;
+        }
+
+        /* Content Area */
+        .content-area {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 30px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .subject-title {
+            font-size: 1.8rem;
+            color: var(--maroon);
+        }
+
+        .subject-meta {
+            display: flex;
+            gap: 15px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Modules Grid */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .module-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            border: 1px solid rgba(90,0,0,0.1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: var(--gold);
+        }
+
+        .module-thumbnail {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .module-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .module-card:hover .module-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .module-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+
+        .module-content {
+            padding: 20px;
+        }
+
+        .module-title {
+            font-size: 1.2rem;
+            color: var(--maroon);
+            margin-bottom: 10px;
+        }
+
+        .module-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .module-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: rgba(90,0,0,0.1);
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gold);
+            width: 0%;
+            transition: width 1s ease;
+        }
+
+        .module-card:hover .progress-fill {
+            width: 65%; /* Animate on hover for demo */
+        }
+
+        /* Video Player Section */
+        .video-section {
+            margin-top: 40px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--maroon);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Resources Section */
+        .resources-section {
+            margin-top: 40px;
+        }
+
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .resource-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border: 1px solid rgba(90,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--gold);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(90,0,0,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            color: var(--maroon);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .resource-card:hover .resource-icon {
+            background: var(--gold);
+            color: var(--white);
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .resource-name {
+            font-weight: 600;
+            color: var(--maroon);
+            margin-bottom: 5px;
+        }
+
+        .resource-type {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .subject-sidebar {
+                position: static;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .stream-nav {
+                top: 130px;
+            }
+            
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            
+            .user-btn span {
+                display: none;
+            }
+            
+            .subject-title {
+                font-size: 1.5rem;
+            }
+            
+            .resource-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .module-card {
+            animation: fadeIn 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .module-card:nth-child(1) { animation-delay: 0.1s; }
+        .module-card:nth-child(2) { animation-delay: 0.2s; }
+        .module-card:nth-child(3) { animation-delay: 0.3s; }
+        .module-card:nth-child(4) { animation-delay: 0.4s; }
+        .module-card:nth-child(5) { animation-delay: 0.5s; }
+        .module-card:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Floating Animation for Important Elements */
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0); }
+        }
+
+        .logo img {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Pulse Animation for Notifications */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .user-btn.notification::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- LMS Coming Soon Notification -->
+<div class="lms-notification">
+    <div class="notification-overlay"></div>
+    <div class="notification-content">
+      <div class="notification-icon">
+        <svg viewBox="0 0 24 24">
+          <path fill="#FFD700" d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z"/>
+        </svg>
+      </div>
+      <h3 class="notification-title">Exciting News!</h3>
+      <p class="notification-message">Our Technology Stream LMS is coming soon with interactive learning features</p>
+      <div class="notification-progress">
+        <div class="progress-bar"></div>
+      </div>
+      <button class="notification-button">Notify Me</button>
+    </div>
+  </div>
+  
+  <style>
+    /* LMS Notification Styles */
+    .lms-notification {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .notification-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(5px);
+    }
+    
+    .notification-content {
+      position: relative;
+      background: white;
+      border-radius: 15px;
+      padding: 2.5rem;
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(128,0,32,0.2);
+      transform: scale(0.9);
+      animation: scaleUp 0.5s 0.3s ease-out forwards;
+      border: 2px solid #800020;
+    }
+    
+    @keyframes scaleUp {
+      to { transform: scale(1); }
+    }
+    
+    .notification-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(128,0,32,0.1);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,215,0,0.4); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); box-shadow: 0 0 0 15px rgba(255,215,0,0); }
+    }
+    
+    .notification-icon svg {
+      width: 50px;
+      height: 50px;
+    }
+    
+    .notification-title {
+      color: #800020;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    
+    .notification-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 3px;
+      background: #FFD700;
+    }
+    
+    .notification-message {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    
+    .notification-progress {
+      height: 6px;
+      background: #f0f0f0;
+      border-radius: 3px;
+      margin: 1.5rem 0;
+      overflow: hidden;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #800020, #a83252);
+      border-radius: 3px;
+      animation: progressLoad 3s ease-in-out forwards;
+    }
+    
+    @keyframes progressLoad {
+      to { width: 75%; }
+    }
+    
+    .notification-button {
+      background: #800020;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(128,0,32,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .notification-button:hover {
+      background: #a83252;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(128,0,32,0.4);
+    }
+    
+    .notification-button::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: all 0.5s ease;
+    }
+    
+    .notification-button:hover::after {
+      left: 100%;
+    }
+  </style>
+  
+  <script>
+    // Close notification when clicking outside
+    document.querySelector('.lms-notification').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.style.animation = 'fadeIn 0.5s ease-out reverse forwards';
+        setTimeout(() => this.remove(), 500);
+      }
+    });
+    
+    // Button click handler
+    document.querySelector('.notification-button').addEventListener('click', function() {
+      alert('We will notify you when the LMS launches!');
+    });
+    
+    // Show notification after delay
+    setTimeout(() => {
+      document.querySelector('.lms-notification').style.display = 'flex';
+    }, 3000);
+  </script>
+    <!-- Header with School Branding -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="/img/T_Orr's Hill Vivekananda College 40th profile pic.png" alt="OVC TECH Logo">
+                <div class="logo-text">OVC <span>TECH</span> LMS</div>
+            </div>
+            <div class="user-controls">
+                <button class="user-btn notification">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </button>
+                <button class="user-btn">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stream Navigation -->
+    <nav class="stream-nav">
+        <div class="stream-container">
+            <div class="stream-tab active">Engineering Technology</div>
+            <div class="stream-tab">Bio-System Technology</div>
+            <div class="stream-tab">ICT</div>
+            <div class="stream-tab">Agriculture Technology</div>
+            <div class="stream-tab">Electronics</div>
+            <div class="stream-tab">Mechanical Systems</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Subject Sidebar -->
+        <aside class="subject-sidebar">
+            <h2 class="sidebar-title">
+                <i class="fas fa-book-open"></i>
+                Subjects
+            </h2>
+            <ul class="subject-list">
+                <li class="subject-item">
+                    <a href="#" class="subject-link active">
+                        <i class="fas fa-robot"></i>
+                        Robotics & Automation
+                    </a>
+                </li>
+                <li class="subject-item">
+                    <a href="#" class="subject-link">
+                        <i class="fas fa-microchip"></i>
+                        Embedded Systems
+                    </a>
+                </li>
+                <li class="subject-item">
+                    <a href="#" class="subject-link">
+                        <i class="fas fa-code"></i>
+                        Programming Fundamentals
+                    </a>
+                </li>
+                <li class="subject-item">
+                    <a href="#" class="subject-link">
+                        <i class="fas fa-project-diagram"></i>
+                        Control Systems
+                    </a>
+                </li>
+                <li class="subject-item">
+                    <a href="#" class="subject-link">
+                        <i class="fas fa-cogs"></i>
+                        Mechanical Design
+                    </a>
+                </li>
+                <li class="subject-item">
+                    <a href="#" class="subject-link">
+                        <i class="fas fa-bolt"></i>
+                        Electrical Circuits
+                    </a>
+                </li>
+                <li class="subject-item">
+                    <a href="#" class="subject-link">
+                        <i class="fas fa-industry"></i>
+                        Industrial Automation
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="content-header">
+                <h1 class="subject-title">Robotics & Automation</h1>
+                <div class="subject-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Mr. Sivashankaran</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-users"></i>
+                        <span>42 Students</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modules Grid -->
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620" alt="Robotics Intro">
+                        <div class="module-duration">15 min</div>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Introduction to Robotics</h3>
+                        <p class="module-description">
+                            Learn the fundamental concepts of robotics and automation systems used in modern industries.
+                        </p>
+                        <div class="module-meta">
+                            <span><i class="fas fa-play-circle"></i> 5 Videos</span>
+                            <span><i class="fas fa-file-alt"></i> 2 Quizzes</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9" alt="Robot Programming">
+                        <div class="module-duration">25 min</div>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Robot Programming Basics</h3>
+                        <p class="module-description">
+                            Introduction to programming industrial robots using standard languages and interfaces.
+                        </p>
+                        <div class="module-meta">
+                            <span><i class="fas fa-play-circle"></i> 8 Videos</span>
+                            <span><i class="fas fa-file-alt"></i> 1 Assignment</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1591030434469-3d78c7b17820" alt="Automation Systems">
+                        <div class="module-duration">35 min</div>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Automation Systems Design</h3>
+                        <p class="module-description">
+                            Designing complete automation systems including sensors, actuators and control units.
+                        </p>
+                        <div class="module-meta">
+                            <span><i class="fas fa-play-circle"></i> 6 Videos</span>
+                            <span><i class="fas fa-file-alt"></i> 3 Projects</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1581093057305-1cb5a0ed9b7c" alt="Industrial Robots">
+                        <div class="module-duration">20 min</div>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Industrial Robotics</h3>
+                        <p class="module-description">
+                            Study of industrial robots, their configurations, and applications in manufacturing.
+                        </p>
+                        <div class="module-meta">
+                            <span><i class="fas fa-play-circle"></i> 4 Videos</span>
+                            <span><i class="fas fa-file-alt"></i> 1 Quiz</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9" alt="Sensors">
+                        <div class="module-duration">18 min</div>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Robotic Sensors & Vision</h3>
+                        <p class="module-description">
+                            Understanding various sensors and vision systems used in modern robotics.
+                        </p>
+                        <div class="module-meta">
+                            <span><i class="fas fa-play-circle"></i> 7 Videos</span>
+                            <span><i class="fas fa-file-alt"></i> 2 Labs</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485" alt="Robotics Project">
+                        <div class="module-duration">Project</div>
+                    </div>
+                    <div class="module-content">
+                        <h3 class="module-title">Final Robotics Project</h3>
+                        <p class="module-description">
+                            Capstone project to design and implement a complete robotic system.
+                        </p>
+                        <div class="module-meta">
+                            <span><i class="fas fa-tasks"></i> Guidelines</span>
+                            <span><i class="fas fa-calendar"></i> Due: 30 Nov</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Video Section -->
+            <div class="video-section">
+                <h2 class="section-title">
+                    <i class="fas fa-video"></i>
+                    Featured Tutorial
+                </h2>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/8QcC8Z6W4I0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- Resources Section -->
+            <div class="resources-section">
+                <h2 class="section-title">
+                    <i class="fas fa-book"></i>
+                    Learning Resources
+                </h2>
+                <div class="resource-list">
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="resource-name">Course Syllabus</div>
+                        <div class="resource-type">PDF Document</div>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="resource-name">Textbook</div>
+                        <div class="resource-type">PDF (5.2MB)</div>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="resource-name">Sample Codes</div>
+                        <div class="resource-type">ZIP Archive</div>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="resource-name">Reference Charts</div>
+                        <div class="resource-type">PDF Collection</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+
+    <script>
+        // Interactive Elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Stream tab switching
+            const streamTabs = document.querySelectorAll('.stream-tab');
+            streamTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    streamTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    // Here you would load content for the selected stream
+                });
+            });
+
+            // Subject link switching
+            const subjectLinks = document.querySelectorAll('.subject-link');
+            subjectLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    subjectLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    // Here you would load content for the selected subject
+                });
+            });
+
+            // Module card click handler
+            const moduleCards = document.querySelectorAll('.module-card');
+            moduleCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Here you would load the module content
+                    console.log('Loading module:', this.querySelector('.module-title').textContent);
+                });
+            });
+
+            // Notification button
+            const notificationBtn = document.querySelector('.notification');
+            notificationBtn.addEventListener('click', function() {
+                // Here you would show notifications
+                alert('You have 3 new notifications');
+            });
+
+            // Animate progress bars on scroll into view
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            function animateProgressBars() {
+                progressBars.forEach(bar => {
+                    const rect = bar.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 50) {
+                        const targetWidth = bar.getAttribute('data-progress') || '65%';
+                        bar.style.width = targetWidth;
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', animateProgressBars);
+            animateProgressBars(); // Initial check
+        });
+    </script>
+</body>
+</html>

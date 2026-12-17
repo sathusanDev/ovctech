@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=5475092f-516e-4a48-a625-9fec785b1e0f
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Projects | OVC TECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* Global Styling */
+        :root {
+            --maroon: #5a0000;
+            --light-maroon: #8b0000;
+            --white: #ffffff;
+            --off-white: #f9f9f9;
+            --gold: #ffcc00;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--off-white);
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+       
+        /* Home Button */
+        .home-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background-color: var(--maroon);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0px 4px 15px rgba(90, 0, 0, 0.3);
+            z-index: 100;
+            border: 2px solid transparent;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .home-btn:hover {
+            background-color: var(--white);
+            color: var(--maroon);
+            border-color: var(--maroon);
+            transform: translateY(-3px);
+            box-shadow: 0px 6px 20px rgba(90, 0, 0, 0.4);
+        }
+
+        /* Year Display */
+        .year-display {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--maroon);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease-out;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .year-display::before {
+            content: 'Year:';
+            font-size: 0.7rem;
+            display: block;
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--maroon);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 15px;
+            font-weight: normal;
+        }
+
+        /* Projects Section */
+        .projects-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 80px 15px;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+            padding: 0 15px;
+        }
+
+        .section-title h1 {
+            font-size: 2rem;
+            color: var(--maroon);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--maroon);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1rem;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Project Cards */
+        .project-card {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 25px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(50px) scale(0.95);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: var(--white);
+            border: 2px solid var(--maroon);
+            z-index: 1;
+        }
+
+        .project-card.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(90,0,0,0.1), rgba(90,0,0,0.3));
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-img-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-img-container::before {
+            content: "Project Image";
+            color: #999;
+            font-size: 1rem;
+            position: absolute;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            position: relative;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Project Overlay - Fixed to remove scrollbar */
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(90, 0, 0, 0.9);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2;
+            box-sizing: border-box;
+            overflow: hidden; /* Changed from auto to hidden */
+            max-height: 100%;
+        }
+
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+
+        .project-overlay-content {
+            max-height: calc(100% - 40px);
+            overflow: hidden;
+        }
+
+        .project-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--gold);
+        }
+
+        .project-overlay p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            padding: 0 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 6; /* Limit to 6 lines */
+            -webkit-box-orient: vertical;
+        }
+
+        .project-overlay .trophy {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        .project-year {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--maroon);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 3;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-year {
+            transform: scale(1.1) rotate(15deg);
+            background: var(--light-maroon);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 576px) {
+            .home-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .year-display {
+                font-size: 1.8rem;
+                padding: 10px 25px;
+                min-width: 120px;
+            }
+            
+            .section-title h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title p {
+                font-size: 1.1rem;
+            }
+            
+            .project-img-container {
+                height: 300px;
+            }
+            
+            .project-overlay h3 {
+                font-size: 1.8rem;
+            }
+            
+            .project-overlay p {
+                font-size: 1rem;
+                -webkit-line-clamp: 8; /* More lines on larger screens */
+            }
+            
+            .project-year {
+                width: 60px;
+                height: 60px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .projects-container {
+                padding: 100px 20px;
+            }
+            
+            .section-title h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title p {
+                font-size: 1.2rem;
+            }
+            
+            .project-img-container {
+                height: 350px;
+            }
+            
+            .project-overlay {
+                padding: 25px;
+            }
+            
+            .project-overlay h3 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+            
+            .project-overlay p {
+                margin-bottom: 20px;
+                padding: 0 20px;
+                -webkit-line-clamp: 10;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .project-img-container {
+                height: 400px;
+            }
+            
+            .project-overlay h3 {
+                font-size: 2.2rem;
+                margin-bottom: 25px;
+            }
+            
+            .project-overlay p {
+                font-size: 1.1rem;
+                margin-bottom: 25px;
+                padding: 0 30px;
+                -webkit-line-clamp: 12;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: rgb(95, 11, 11);
+            color: var(--white);
+            padding: 50px 20px 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+        
+        .footer-column h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p, .footer-column a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: var(--gold);
+            text-decoration: none;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--gold);
+            color: #222;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+    /* ================== */
+/* ================== */
+/* DYNAMIC BACKGROUND */
+body {
+            margin: 0;
+            padding: 0;
+            
+            font-family: 'Arial', sans-serif;
+            height: 1000vh;
+            background: linear-gradient(-45deg, rgb(90, 0, 0), #a00000, #ffffff, #f0f0f0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .tech-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .circuit {
+            position: absolute;
+            opacity: 0.1;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="%23800000" stroke-width="0.5"/><path d="M20,20 L80,20 L80,80 L20,80 Z" fill="none" stroke="%23800000" stroke-width="0.5"/><path d="M40,40 L60,40 L60,60 L40,60 Z" fill="none" stroke="%23800000" stroke-width="0.5"/><circle cx="50" cy="50" r="10" fill="none" stroke="%23800000" stroke-width="0.5"/><line x1="30" y1="50" x2="70" y2="50" stroke="%23800000" stroke-width="0.5"/><line x1="50" y1="30" x2="50" y2="70" stroke="%23800000" stroke-width="0.5"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .hexagon {
+            position: absolute;
+            width: 100px;
+            height: 115px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 115"><polygon points="50,0 100,30 100,85 50,115 0,85 0,30" fill="none" stroke="%23ffffff" stroke-width="1" opacity="0.3"/></svg>');
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .cube {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="20,0 80,0 100,50 80,100 20,100 0,50" fill="none" stroke="%23800000" stroke-width="1" opacity="0.4"/></svg>');
+            animation: spin 12s linear infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            color: white;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+</style>
+    
+</head>
+
+
+<body>
+
+   <!-- Dynamic Background -->
+<div class="tech-overlay circuit"></div>
+    
+    <!-- 3D Tech Elements -->
+    <div class="tech-overlay">
+        <div class="hexagon" style="top: 10%; left: 15%;"></div>
+        <div class="hexagon" style="top: 70%; left: 80%; animation-delay: -2s;"></div>
+        <div class="hexagon" style="top: 30%; left: 70%; animation-delay: -4s;"></div>
+        <div class="hexagon" style="top: 80%; left: 20%; animation-delay: -6s;"></div>
+        
+        <div class="cube" style="top: 20%; left: 50%;"></div>
+        <div class="cube" style="top: 60%; left: 30%; animation-delay: -3s; animation-direction: reverse;"></div>
+        <div class="cube" style="top: 40%; left: 80%; animation-delay: -6s;"></div>
+    </div>
+
+   
+
+    <!-- Home Button -->
+    <a class='home-btn' href='/'><i class="fas fa-home"></i> Home</a>
+
+    <!-- Year Display -->
+    <div class="year-display" id="yearDisplay">2019</div>
+
+    <!-- Projects Section -->
+    <div class="projects-container">
+        <div class="section-title">
+            <h1>Our Technology Projects</h1>
+            <p>Explore our innovative projects from different years that showcase our students' technical expertise and creativity</p>
+        </div>
+
+        <div class="project-card" data-year="2020">
+            <div class="project-year">2020</div>
+            <div class="project-img-container">
+                <!-- Fixed image path - use absolute or correct relative path -->
+                <img src="/our proj img/2020.jpg" alt="Seeds Ball Project 2020" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Seed Balls</h3>
+                    <p>We proudly present our innovative project: Seed Balls Nature's Gift, Reimagined Through Technology. This eco-friendly initiative is designed to promote sustainable reforestation using organic methods. By combining traditional wisdom with modern scientific thinking, our students create seed balls using native seeds and natural compost, allowing vegetation to grow even in harsh and barren lands
+                    This project reflects our commitment to environmental protection, sustainability, and the use of technology to make a positive impact on the world. Through this initiative, we aim to inspire young minds to think green and act responsibly because even a small seed can spark a big change.</p>
+                    <br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2020">
+            <div class="project-year">2020</div>
+            <div class="project-img-container">
+                <img src="/our proj img/20/1.jpg" alt="Renewable Energy Project 2020" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Plantation </h3>
+                    <p>Our Technology Unit recently launched a meaningful plantation project aimed at promoting environmental sustainability and raising awareness about the importance of greenery. As part of this initiative, students and teachers came together to plant various types of trees and plants within the school premises and surrounding areas. The project not only helped beautify the environment but also educated students on the value of trees in maintaining ecological balance, improving air quality, and combating climate change. This hands-on activity encouraged teamwork, responsibility, and a deep appreciation for nature, reflecting our commitment to creating a greener and healthier future.</p>
+                   <br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2020">
+            <div class="project-year">2020</div>
+            <div class="project-img-container">
+                <img src="/our proj img/20/2.jpg" alt="Renewable Energy Project 2020" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>ELectronic System</h3>
+                    <p>Students who work with electronic systems gain hands on experience with circuits, sensors, microcontrollers, and other digital components.
+                         Through practical learning, they develop skills in assembling, troubleshooting, and programming electronic devices. This knowledge is vital in fields like robotics, automation, and communications technology. By understanding how electronic systems operate, students can innovate and create solutions to real world problems, preparing them for careers in engineering and technology.
+
+                    </p>
+                    
+                    <br><br>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2021">
+            <div class="project-year">2021</div>
+            <div class="project-img-container">
+                <img src="/our proj img/21/1.jpg" alt="IoT Smart Home Project 2021" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Garden System</h3>
+                    <p>We build our garden systems using simple, low-level equipment, proving that great things can be achieved even with limited resources. Instead of relying on advanced machinery or costly tools, we depend on our creativity, teamwork, and determination to bring our ideas to life. Every step, from planning and designing to digging and planting, is done manually using basic tools. This hands on approach not only saves money but also helps us learn valuable skills and connect more closely with the environment. Our garden systems are designed to be sustainable, efficient, and practical for real world use. By using what we have and working together, we show that anyone, anywhere, can create a thriving garden space no matter their background or the tools they have.</p>
+                    <span class="trophy"><i class="fas fa-trophy"></i> Best Student Project Award 2021</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2021">
+            <div class="project-year">2021</div>
+            <div class="project-img-container">
+                <img src="/our proj img/21/2.jpg" alt="IoT Smart Home Project 2021" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Plantation 2.0</h3>
+                    <p>In our garden, we are deeply committed to using natural parts and materials to grow our plants in the most environmentally friendly and sustainable way possible. We rely on seeds, plant cuttings, and other organic elements instead of synthetic products or chemicals. By doing this, we promote a healthier growing process that works in harmony with nature. We prepare our soil using compost made from kitchen and garden waste, which enriches it naturally without the need for chemical fertilizers. To water our plants, we collect and store rainwater, helping us reduce water waste and stay eco-conscious.
+
+                    </p>
+                    <span class="trophy"><i class=""></i></span>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2021">
+            <div class="project-year">2021</div>
+            <div class="project-img-container">
+                <img src="/our proj img/21/3.jpg" alt="IoT Smart Home Project 2021" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Natural Agriculture</h3>
+                    <p>we proudly grow natural vegetables using eco friendly and sustainable methods. Every vegetable we harvest is the result of careful planning, hard work, and a deep respect for nature. We avoid using harmful chemicals or pesticides, ensuring that everything we grow is healthy, fresh, and safe to eat. By using compost, organic fertilizers, and rainwater, we create the perfect environment for vegetables to grow naturally. Our garden is not only a place for learning but also a source of fresh, nutritious food. It shows how technology and nature can work together to support healthy living and self sustainability.</p>
+                    <br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2021">
+            <div class="project-year">2021</div>
+            <div class="project-img-container">
+                <img src="/our proj img/21/4.jpg" alt="IoT Smart Home Project 2021" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Miniature construction </h3>
+                    <p>The Technology students completed an inspiring and hands on project designing and constructing detailed miniature buildings! Combining creativity with technical skills, they transformed their architectural ideas into tangible models using a variety of materials such as recycled cardboard, wood, plastic, and even 3D printed components. The project challenged them to think like engineers and designers while exploring real world construction principles.</p>
+                    <br><br><br><br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2022">
+            <div class="project-year">2022</div>
+            <div class="project-img-container">
+                <img src="/our proj img/22/3.jpg" alt="Robotics Project 2022" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Seed Balls 2.0</h3>
+                    <p>The students' eco friendly seedball project is an innovative and sustainable initiative aimed at promoting green cover and biodiversity. These seedballs, made from a mixture of clay, compost, and native seeds, are designed to be easily dispersed in open areas, allowing plants to grow with minimal human intervention. The project not only helps in combating soil erosion and improving air quality but also raises awareness about environmental conservation. By using natural materials and local seeds, the students have created a simple yet effective solution for urban and rural afforestation. Their efforts demonstrate how small, creative ideas can contribute to a healthier planet while inspiring others to take action for a greener future.
+
+                    </p>
+                    <span class="trophy"><i class="fas fa-trophy"></i> Regional Robotics Competition Winner</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2022">
+            <div class="project-year">2022</div>
+            <div class="project-img-container">
+                <img src="/our proj img/22/1.jpg" alt="Robotics Project 2022" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Land surveying</h3>
+                    <p>our students participated in a practical land surveying activity to measure the school’s grounds using professional surveying equipment. Equipped with tools like measuring tapes, total stations, and GPS devices, they worked in teams to record distances, angles, and elevations across the campus. The exercise helped them apply classroom knowledge of geometry and geography in a real-world setting. They marked key points, collected data, and later mapped the school’s layout, calculating the total area. This hands-on experience not only improved their technical skills but also emphasized teamwork, precision, and the importance of accurate measurements in fields like engineering and construction. Such activities make learning interactive and prepare students for future careers in surveying and related disciplines.</p>
+                    <span class="trophy"><i class="fas fa-trophy"></i> Regional Robotics Competition Winner</span>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="project-card" data-year="2023">
+            <div class="project-year">2023</div>
+            <div class="project-img-container">
+                <img src="/our proj img/23/1.jpg" alt="Blockchain Project 2023" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Plantation 3.0</h3>
+                    <p> a meaningful tree plantation drive, taking a step toward environmental conservation. Under the guidance of teachers and environmental experts, they planted numerous saplings in and around the school campus. This initiative not only helped combat climate change but also taught students the importance of sustainability and protecting nature. Through hands-on involvement, they learned how trees improve air quality, prevent soil erosion, and support biodiversity. Such activities inspire young minds to become responsible citizens who care for the planet. We encourage more students to join future green initiatives for a healthier, greener Earth.</p>
+                    <br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2023">
+            <div class="project-year">2023</div>
+            <div class="project-img-container">
+                <img src="/our proj img/23/2.jpg" alt="Blockchain Project 2023" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Soap Production</h3>
+                    <p>our technology unit, students learned the science of soap making by creating their own bars from scratch! They discovered that soap forms through saponification a reaction between oils (like coconut and olive oil) and an alkali (sodium hydroxide, or lye). To make their soap nourishing, they added shea butter for softness and chose essential oils (lavender or citrus) for fragrance. Some even experimented with natural colorants, such as turmeric for yellow or beetroot powder for pink. After carefully mixing the ingredients and molding the soap, they let it cure for weeks, resulting in gentle, fragrant bars perfect for handwashing.</p>
+                    <br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2023">
+            <div class="project-year">2023</div>
+            <div class="project-img-container">
+                <img src="/our proj img/mashroom.jpg" alt="Blockchain Project 2023" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Mushroom Cultivation</h3>
+                    <p> students enthusiastically took up the project of mushroom cultivation as part of their agriculture studies. They learned about the ideal growing conditions, substrate preparation, and the lifecycle of fungi. Using simple materials like straw, sawdust, or coffee grounds, they carefully sterilized the growing medium, inoculated it with mushroom spores, and maintained proper humidity and temperature. Over time, they observed the fascinating growth process—from mycelium colonization to the emergence of fruiting bodies. This hands-on experience not only deepened their understanding of sustainable farming and food production but also sparked their interest in mycology and eco-friendly agricultural practices.</p>
+                    <span class="trophy"><i class="fas fa-trophy"></i> National Blockchain Hackathon Finalist</span>
+                </div>
+            </div>
+        </div>
+
+
+
+       
+        <div class="project-card" data-year="2024">
+            <div class="project-year">2024</div>
+            <div class="project-img-container">
+                <img src="/our proj img/24.4.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Organic Vegetable Production</h3>
+                    <p>Organic vegetable production is a sustainable agricultural practice that avoids synthetic fertilizers, pesticides, and genetically modified organisms (GMOs), relying instead on natural methods to enhance soil fertility and control pests. Farmers use compost, green manure, and crop rotation to maintain healthy soil, while biological pest control methods such as beneficial insects and plant based pesticides keep harmful pests in check. Since organic farming prohibits chemical inputs, it produces safer, chemical free vegetables that are better for human health and the environment. Although organic farming can be more labor intensive and may initially yield less than conventional methods, it promotes long term soil health, biodiversity, and ecological balance</p>
+                    <span class="trophy"><i class="fas fa-trophy"></i> Currently in development phase</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2024">
+            <div class="project-year">2024</div>
+            <div class="project-img-container">
+                <img src="/our proj img/24.2.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Chemical reactions</h3>
+                    <p>Chemical reactions are fundamental processes where substances, known as reactants, transform into new substances called products through the breaking and forming of chemical bonds. These reactions can release or absorb energy, often in the form of heat, light, or electricity, depending on whether they are exothermic or endothermic. Factors such as temperature, pressure, concentration, and the presence of catalysts influence the rate and outcome of reactions. From simple combustion to complex biochemical processes, chemical reactions drive countless natural and industrial applications, including medicine, energy production, and material synthesis. Understanding and controlling these reactions allow scientists and engineers to develop innovative solutions to real world challenges.</p>
+                    <span class="trophy"><i class="fas fa-trophy"></i> Currently in development phase</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2024">
+            <div class="project-year">2024</div>
+            <div class="project-img-container">
+                <img src="/our proj img/24.3.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Natural Agriculture 2.0</h3>
+                    <p> we are exploring how modern innovations are transforming agriculture. Today’s farmers use advanced tools like drones, GPS-guided tractors, and smart irrigation systems to improve efficiency and crop yields. These technologies help monitor soil health, reduce water waste, and even predict weather patterns. Additionally, vertical farming and hydroponics allow food to be grown in urban areas with limited space. By integrating technology into agriculture, we can create sustainable farming practices that support a growing population while protecting the environment. </p>
+                    <br><br><br>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="project-card" data-year="2024">
+            <div class="project-year">2024</div>
+            <div class="project-img-container">
+                <img src="/our proj img/24.5.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Paper Production</h3>
+                    <p>Our school students successfully completed a creative and eco friendly project on paper production. Through this initiative, they learned the process of recycling waste paper and transforming it into usable handmade paper. The project aimed to raise awareness about environmental conservation and reduce paper waste. Students were actively involved in each stage from collecting used paper to soaking, blending, pressing, and drying it. This hands-on experience not only enhanced their practical knowledge but also encouraged teamwork, responsibility, and sustainable thinking. The final products were displayed proudly, showcasing the students' dedication and innovation.
+
+                    </p>
+                  <br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2024">
+            <div class="project-year">2024</div>
+            <div class="project-img-container">
+                <img src="/our proj img/24/1.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Website launched</h3>
+                    <p> T/Orr’s Hill Vivekananda College, has taken a digital leap forward with the creation of our official school website, developed entirely by our talented students under the guidance of our ICT teacher and the Tech Unit. This collaborative effort showcases the creativity, technical skills, and dedication of our students, who worked diligently to design and build a platform that reflects our school’s values, achievements, and vibrant culture. The website serves as a dynamic resource for students, teachers, and parents, providing updates, event details, and essential information about our institution. We are proud of this milestone, which highlights the importance of technology in education and the potential of our young innovators</p>
+                    <span class="trophy"><i class="fas fa-trophy"></i> Currently in development phase</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2024">
+            <div class="project-year">2024</div>
+            <div class="project-img-container">
+                <img src="/our proj img/24.7.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Bio Gas Production</h3>
+                    <p>our students successfully created biogas as part of their  project, showcasing an innovative approach to sustainable energy. Using organic waste such as vegetable peels and cow dung, they constructed a simple biogas digester to decompose the materials anaerobically. Over several weeks, the setup produced methane gas, which they tested by igniting it, proving its effectiveness as a renewable fuel. This experiment not only demonstrated the potential of biogas as an eco-friendly energy source but also highlighted the importance of waste recycling. The students' project earned praise for its creativity and practical application in promoting green energy solutions.</p>
+                    <br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2025">
+            <div class="project-year">2025</div>
+            <div class="project-img-container">
+                <img src="/our proj img/25/25.10.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Pickle Production</h3>
+                    <p>As part of their innovative project work, our students successfully created a natural pickle using traditional methods and organic ingredients. This project not only highlighted their creativity and teamwork but also emphasized the importance of healthy, preservative free food alternatives. By combining locally sourced fruits and vegetables with natural spices and oils, the students demonstrated their understanding of both sustainability and food science. Their dedication to producing a flavorful and chemical free product reflects a strong commitment to eco friendly practices and cultural heritage.</p>
+                    <br>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="project-card" data-year="2025">
+            <div class="project-year">2025</div>
+            <div class="project-img-container">
+                <img src="/our proj img/25/25.3.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Safty Door</h3>
+                    <p> students in our E-Tech unit designed a safety door by applying their welding skills. They carefully measured and cut metal pieces, then welded them together to create a sturdy and secure frame. By using proper welding techniques, they ensured strong joints and a durable structure. Their project combined technical knowledge with hands-on practice, resulting in a functional safety door that demonstrates their understanding of fabrication and safety standards. This hands on experience helped them develop both their welding expertise and problem solving abilities.</p>
+                    <br><br>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card" data-year="2025">
+            <div class="project-year">2025</div>
+            <div class="project-img-container">
+                <img src="/our proj img/25/25.jpg" alt="Cloud AI Project 2024" onerror="this.style.display='none'">
+            </div>
+            <div class="project-overlay">
+                <div class="project-overlay-content">
+                    <h3>Soap Production 2.0</h3>
+                    <p>Our students have once again demonstrated their creativity and scientific skills by successfully producing soap for the second time. This hands-on activity not only enhanced their understanding of chemistry but also taught them the practical applications of saponification. Through careful measurement of ingredients like oils, lye, and fragrances, they created high quality, eco friendly soap bars. The experience encouraged teamwork, problem solving, and innovation, while also promoting sustainable practices. We are proud of their dedication and look forward to more such productive learning endeavors in the future!</p>
+                    <br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    
+
+     <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>OVC TECH</h3>
+                <p>The Technology Unit of T/Orrshil Vivekananda College, dedicated to excellence in technical education and university placements.</p>
+                <div class="social-links">
+                     <a href="https://www.facebook.com/share/197UpomUXJ/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.instagram.com/ovc_tech_2025?igsh=YzljYTk1ODg3Zg=="><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href='/'>Home</a>
+                <a href='/about'>About Us</a>
+                <a href='/uni'>University Entrance</a>
+                <a href='/proj'>Our Projects</a>
+                <a href='/events'>Events</a>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                 <p><i class="fas fa-map-marker-alt"></i> Central Road, Orr's Hill, Trincomalee, Sri Lanka.</p>
+                <p><i class="fas fa-phone"></i> +94 77 714 4794</p>
+                <p><i class="fas fa-envelope"></i> ovctech2025@gmail.com</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 OVC TECH  All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+
+    <script>
+        // Enhanced Scroll Animation with Year Counter
+        document.addEventListener("DOMContentLoaded", function() {
+            const projectCards = document.querySelectorAll(".project-card");
+            const yearDisplay = document.getElementById("yearDisplay");
+            let currentYear = "2019";
+            let lastScrollPosition = 0;
+            let ticking = false;
+            
+            // Function to update year display with animation
+            function updateYearDisplay(year) {
+                if (year !== currentYear) {
+                    yearDisplay.style.opacity = "0";
+                    yearDisplay.style.transform = "translateY(-20px)";
+                    
+                    setTimeout(() => {
+                        yearDisplay.textContent = year;
+                        yearDisplay.style.opacity = "1";
+                        yearDisplay.style.transform = "translateY(0)";
+                        currentYear = year;
+                    }, 300);
+                }
+            }
+            
+            // Function to check card positions
+            function checkCardPositions() {
+                const windowHeight = window.innerHeight;
+                const scrollPosition = window.scrollY;
+                const scrollDirection = scrollPosition > lastScrollPosition ? "down" : "up";
+                lastScrollPosition = scrollPosition;
+                
+                let activeYear = currentYear;
+                
+                projectCards.forEach(card => {
+                    const cardRect = card.getBoundingClientRect();
+                    const cardTop = cardRect.top;
+                    const cardHeight = cardRect.height;
+                    const cardYear = card.getAttribute("data-year");
+                    
+                    // Check if card is in viewport
+                    if (cardTop < windowHeight * 0.7 && cardTop > -cardHeight * 0.3) {
+                        card.classList.add("show");
+                        
+                        // Determine active year based on scroll direction
+                        if (scrollDirection === "down") {
+                            if (cardTop < windowHeight * 0.4) {
+                                activeYear = cardYear;
+                            }
+                        } else {
+                            if (cardTop < windowHeight * 0.6) {
+                                activeYear = cardYear;
+                            }
+                        }
+                    }
+                });
+                
+                updateYearDisplay(activeYear);
+                ticking = false;
+            }
+            
+            // Throttled scroll event handler
+            window.addEventListener("scroll", function() {
+                if (!ticking) {
+                    window.requestAnimationFrame(checkCardPositions);
+                    ticking = true;
+                }
+            });
+            
+            // Initial check
+            checkCardPositions();
+            
+            // Add smooth hover effect for project cards
+            projectCards.forEach(card => {
+                card.addEventListener("mouseenter", function() {
+                    const year = this.getAttribute("data-year");
+                    updateYearDisplay(year);
+                });
+            });
+        });
+
+       // =====================================
+function initDynamicBackground() {
+    const bgContainer = document.querySelector('.dynamic-bg');
+    if (!bgContainer) return;
+
+    function createParticles() {
+        // Clear existing particles
+        const existingParticles = document.querySelectorAll('.maroon-particle, .gold-particle');
+        existingParticles.forEach(p => p.remove());
+
+        // Calculate particle count based on screen size
+        const particleCount = Math.min(40, Math.floor((window.innerWidth * window.innerHeight) / 5000));
+        const goldParticleCount = Math.floor(particleCount * 0.3); // 30% gold particles
+        
+        // Create maroon particles
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'maroon-particle';
+            
+            // Random properties
+            const size = Math.random() * 10 + 2;
+            const posX = Math.random() * 100;
+            const delay = Math.random() * 20;
+            const duration = Math.random() * 10 + 15;
+            const opacity = Math.random() * 0.1 + 0.05;
+            const randomX = (Math.random() * 2 - 1).toFixed(2);
+            
+            // Apply styles
+            particle.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${posX}%;
+                bottom: -${size}px;
+                animation: float ${duration}s linear ${delay}s infinite;
+                opacity: ${opacity};
+                --random-x: ${randomX};
+                border-radius: ${Math.random() > 0.3 ? '50%' : '10%'};
+            `;
+            
+            bgContainer.appendChild(particle);
+        }
+        
+        // Create gold particles
+        for (let i = 0; i < goldParticleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'gold-particle';
+            
+            // Random properties
+            const size = Math.random() * 8 + 1;
+            const posX = Math.random() * 100;
+            const delay = Math.random() * 20;
+            const duration = Math.random() * 8 + 12;
+            const opacity = Math.random() * 0.08 + 0.03;
+            const randomX = (Math.random() * 2 - 1).toFixed(2);
+            
+            // Apply styles
+            particle.style.cssText = `
+                width: ${size}px;
+                height: ${size}px;
+                left: ${posX}%;
+                bottom: -${size}px;
+                animation: float ${duration}s linear ${delay}s infinite;
+                opacity: ${opacity};
+                --random-x: ${randomX};
+                border-radius: ${Math.random() > 0.2 ? '50%' : '0'};
+            `;
+            
+            bgContainer.appendChild(particle);
+        }
+    }
+
+    // Initialize on load
+    window.addEventListener('load', createParticles);
+    
+    // Recreate on resize (with debounce)
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(createParticles, 200);
+    });
+}
+ // Add more dynamic elements on click
+        document.addEventListener('click', function(e) {
+            const hexagon = document.createElement('div');
+            hexagon.className = 'hexagon';
+            hexagon.style.left = e.clientX + 'px';
+            hexagon.style.top = e.clientY + 'px';
+            hexagon.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            document.querySelector('.tech-overlay').appendChild(hexagon);
+            
+            // Remove old elements to prevent performance issues
+            setTimeout(() => {
+                hexagon.remove();
+            }, 30000);
+        });
+
+    </script>
+
+</body>
+</html>
